@@ -4,7 +4,7 @@ ENABLE_VMT   := 0
 ENABLE_BTOR2 := 1
 
 ENABLE_Y2 := 1
-ENABLE_BT := 0
+ENABLE_BT := 1
 ENABLE_M5 := 0
 ENABLE_Z3 := 0
 
@@ -41,7 +41,7 @@ DPA_DEPS = avr_word_netlist.d avr_util.d avr_config.d dpa.d
 
 ####	vwn : word-level netlist generator
 VWN_BIN = $(BIN_DIR)/vwn
-VWN_OBJS = avr_word_netlist.o avr_util.o avr_config.o vwn.o ilang_frontend.o init_pass.o 
+VWN_OBJS = avr_word_netlist.o avr_util.o avr_config.o vwn.o ilang_frontend.o init_pass.o
 ifeq ($(ENABLE_VMT), 1)
   VWN_OBJS += vmt_frontend.o vmt_parser.o
 endif
@@ -56,14 +56,14 @@ GPP=g++ -std=c++17
 CFLAG_OPT = -O3
 
 #### includes
-INCLUDE_DIRS = 
+INCLUDE_DIRS =
 
 CFLAGS_INC = $(INCLUDE_DIRS)
 CFLAGS = -c $(CFLAGS_INC) $(CFLAG_OPT)
 
 #### optional flags
 #FLAG_PG = -pg
-FLAG_PG = 
+FLAG_PG =
 
 #### link flags
 LINK_FLAGS = $(CFLAG_OPT)

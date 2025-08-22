@@ -26,8 +26,8 @@
 /// Configurations
 /// Note: Only one of the below flag should be enabled
 
-// #define BACKEND_Y2BT	// Yices 2 for abstract, Boolector for bv queries
-#define BACKEND_Y2		// Yices 2 for all queries
+ #define BACKEND_Y2BT	// Yices 2 for abstract, Boolector for bv queries
+//#define BACKEND_Y2		// Yices 2 for all queries
 // #define BACKEND_BT		// Boolector for all queries
 // #define BACKEND_MT		// MathSAT 5 for all queries
 
