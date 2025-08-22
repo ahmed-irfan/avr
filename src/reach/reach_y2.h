@@ -23,6 +23,12 @@
 
 #include "reach_backend.h"
 
+// Define missing status constants for Yices2
+#define STATUS_SAT YICES_STATUS_SAT
+#define STATUS_UNSAT YICES_STATUS_UNSAT
+#define STATUS_UNKNOWN YICES_STATUS_UNKNOWN
+#define STATUS_ERROR YICES_STATUS_ERROR
+
 #ifdef _Y2
 
 namespace _y2 {
@@ -650,8 +656,8 @@ private:
 		struct itimerval t;																							\
 		t.it_interval.tv_usec = 0;																			\
 		t.it_interval.tv_sec = 0;																				\
-		t.it_value.tv_usec = (__suseconds_t) timeout_value % 1000000;		\
-		t.it_value.tv_sec  = (__time_t)      timeout_value / 1000000;		\
+		t.it_value.tv_usec = (suseconds_t) timeout_value % 1000000;		\
+		t.it_value.tv_sec  = (time_t)      timeout_value / 1000000;		\
 		assert (0 == setitimer (ITIMER_REAL, &t, NULL));								\
 	}
 #endif

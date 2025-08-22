@@ -1,18 +1,25 @@
 include ../makefile.include
 
+UNAME_S := $(shell uname -s)
+
 ifeq ($(STATIC_DPA), 1)
   CXX += -static-libstdc++ -static-libgcc -static
 #  LINK_FLAGS += -L/usr/lib/x86_64-redhat-linux6E/lib64
+  LINK_FLAGS += $(LDFLAGS)
   LINK_FLAGS += $(STATIC_GMPXX) $(STATIC_GMP) -static -pthread -Wl,--whole-archive -lpthread -Wl,--no-whole-archive
 else
-  LINK_FLAGS += -pthread -lgmpxx -lgmp -lrt -ldl
+  ifeq ($(UNAME_S),Darwin)
+    LINK_FLAGS += -pthread -lgmpxx -lgmp -ldl $(LDFLAGS)
+  else
+    LINK_FLAGS += -pthread -lgmpxx -lgmp -lrt -ldl $(LDFLAGS)
+  endif
 endif
 
 DEPDIR := .d
 $(shell mkdir -p $(DEPDIR) >/dev/null)
 DEPFLAGS = -MT $@ -MMD -MP -MF $(DEPDIR)/$*.Td
 
-COMPILE.cc = $(CXX) $(DEPFLAGS) $(CFLAGS)
+COMPILE.cc = $(CXX) $(DEPFLAGS) $(CFLAGS) $(CPPFLAGS)
 POSTCOMPILE = mv -f $(DEPDIR)/$*.Td $(DEPDIR)/$*.d
 
 all:

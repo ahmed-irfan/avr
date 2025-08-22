@@ -5609,14 +5609,14 @@ void y2_API::get_value_bv(unsigned sz, y2_val* decl, string& sval) {
 void y2_API::get_value_int(unsigned sz, y2_expr& decl, string& sval) {
 	assert(sz == INT_SZ);
 	long val;
-	int result = yices_get_int64_value(m_model, decl, &val);
+	int result = yices_get_int64_value(m_model, decl, (int64_t*)&val);
 	assert(result == 0);
 	sval = to_string(val);
 }
 void y2_API::get_value_int(unsigned sz, y2_val* decl, string& sval) {
 	assert(sz == INT_SZ);
 	long val;
-	int result = yices_val_get_int64(m_model, decl, &val);
+	int result = yices_val_get_int64(m_model, decl, (int64_t*)&val);
 	assert(result == 0);
 	sval = to_string(val);
 }

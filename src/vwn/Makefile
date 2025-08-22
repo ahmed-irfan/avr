@@ -1,19 +1,26 @@
 include ../makefile.include
 
+UNAME_S := $(shell uname -s)
+
 HEADERS = *.h *.hpp
 LINKTARGET = $(VWN_BIN)
 
-INCLUDE  = -I.
+INCLUDE  = -I. $(CPPFLAGS)
 LINKLIBS =
 
 ifeq ($(STATIC_VWN), 1)
   CXX += -static-libstdc++ -static-libgcc -static
 #  LINK_FLAGS += -L/usr/lib/x86_64-redhat-linux6E/lib64
+  LINK_FLAGS += $(LDFLAGS)
   LINK_FLAGS += -static -pthread -Wl,--whole-archive -lpthread -Wl,--no-whole-archive
-  LINKLIBS += $(STATIC_GMPXX) $(STATIC_GMP)
+  LINKLIBS += $(STATIC_GMPXX) $(STATIC_GMP) 
 else
-  LINK_FLAGS += -pthread -lrt -ldl
-  LINKLIBS +=  -lgmpxx -lgmp
+  ifeq ($(UNAME_S),Darwin)
+    LINK_FLAGS += -pthread -ldl -ldl $(LDFLAGS)
+  else
+    LINK_FLAGS += -pthread -lrt -ldl $(LDFLAGS)
+  endif
+  LINKLIBS +=  -lgmpxx -lgmp 
 endif
 
 ifeq ($(ENABLE_VMT), 1)

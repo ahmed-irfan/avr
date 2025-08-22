@@ -1,19 +1,31 @@
 include ../makefile.include
 
+UNAME_S := $(shell uname -s)
+
 CFLAGS += -fPIC -Wreturn-type -Wunknown-pragmas -Wunused-value -Wunused-label
 
 ifeq ($(STATIC_REA), 1)
   CXX += -static-libstdc++ -static-libgcc -static
 #  LINK_FLAGS += -L/usr/lib/x86_64-redhat-linux6E/lib64
+  LINK_FLAGS += $(LDFLAGS)
   LINK_FLAGS += $(STATIC_GMPXX) $(STATIC_GMP) -pthread -Wl,--whole-archive -lpthread -Wl,--no-whole-archive
 else
-  LINK_FLAGS += -pthread -lgmpxx -lgmp -lrt -ldl
+  ifeq ($(UNAME_S),Darwin)
+    LINK_FLAGS += -pthread -lgmpxx -lgmp -ldl $(LDFLAGS)
+  else
+    LINK_FLAGS += -pthread -lgmpxx -lgmp -lrt -ldl $(LDFLAGS)
+  endif
 endif
 
 ifeq ($(ENABLE_Y2), 1)
 	Y2_DIR = $(DEPS)/yices2
-	Y2_LIB = $(Y2_DIR)/build/x86_64-pc-linux-gnu-release/dist/lib/libyices.a  $(STATIC_GMPXX) $(STATIC_GMP)
-	INCLUDE += -I$(Y2_DIR)/build/x86_64-pc-linux-gnu-release/dist/include
+        ifeq ($(UNAME_S),Darwin)
+          Y2_LIB = $(Y2_DIR)/build/arm-apple-darwin24.5.0-release/dist/lib/libyices.a $(STATIC_GMPXX) $(STATIC_GMP)
+	  INCLUDE += -I$(Y2_DIR)/build/arm-apple-darwin24.5.0-release/dist/include
+        else
+          Y2_LIB = $(Y2_DIR)/build/x86_64-pc-linux-gnu-release/dist/lib/libyices.a  $(STATIC_GMPXX) $(STATIC_GMP)
+          INCLUDE += -I$(Y2_DIR)/build/x86_64-pc-linux-gnu-release/dist/include
+        endif
 	LINKLIBS += $(Y2_LIB)
 	CFLAGS += -D_Y2
 endif
@@ -65,7 +77,7 @@ DEPDIR := .d
 $(shell mkdir -p $(DEPDIR) >/dev/null)
 DEPFLAGS = -MT $@ -MMD -MP -MF $(DEPDIR)/$*.Td
 
-COMPILE.cc = $(CXX) $(DEPFLAGS) $(CFLAGS) $(INCLUDE)
+COMPILE.cc = $(CXX) $(DEPFLAGS) $(CFLAGS) $(INCLUDE) $(CPPFLAGS)
 POSTCOMPILE = mv -f $(DEPDIR)/$*.Td $(DEPDIR)/$*.d
 
 REACH_BIN = $(BIN_DIR)/reach_$(REACH_SUFFIX)

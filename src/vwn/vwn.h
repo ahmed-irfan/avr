@@ -52,9 +52,9 @@ using namespace init;
 
 
 /// Frontends
-#define ENABLE_YOS
+//#define ENABLE_YOS
 //#define ENABLE_SAL
-#define ENABLE_VMT
+//#define ENABLE_VMT
 //#define ENABLE_JG
 #define ENABLE_BTOR2
 
